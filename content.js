@@ -210,18 +210,21 @@ export default {
     { title: 'Trekking', text: 'High-altitude treks reaching 15,000 ft. Photos and a list of expeditions.', href: 'trekking.html', icon: 'mountain', tint: 'tintSky' },
     { title: 'Writing & posts', text: 'Notes and posts on LinkedIn, X and Substack. A few of them are just below.', href: '', icon: 'book', tint: 'tintSand' },
     { title: 'Theatre', text: 'General Secretary of the Dramatics Club at VIT; performed at inter-collegiate festivals at IITs and NITs.', href: '', icon: 'curtain', tint: 'tintMeadow' },
-    { title: 'Volunteering', text: 'Relief drives, rainy-road rescues, plantation drives and teaching at an orphanage.', href: '#volunteering', icon: 'sprout', tint: 'tintSky' },
+    { title: 'Volunteering', text: 'Relief drives, rainy-road rescues, plantation drives and teaching at an orphanage.', href: 'volunteering.html', icon: 'sprout', tint: 'tintSky' },
   ],
 
-  // "Volunteering" on the About page. art: truck | sapling | rain | relief | care | class (small animated drawings)
-  volunteering: [
-    { title: 'Ganesh Visarjan seva', text: 'Free food and water for the crews of more than 400 trucks on the immersion route, handed out on the roadside as the processions rolled past.', art: 'truck', tint: 'tintSand' },
-    { title: 'Planting and clean-ups', text: "I've been running plantation and cleanliness drives since I was nine. It started small and simply never stopped.", art: 'sapling', tint: 'tintMeadow' },
-    { title: 'Rain on the main roads', text: 'When heavy rain floods the main roads, I help stranded bikers and two-wheeler riders get going again, or get safely off the road.', art: 'rain', tint: 'tintSky' },
-    { title: 'Flood relief, Bengal', text: 'During COVID-19 a villager from a flood-hit village in Bengal reached out to us. With Tata Motors we got food and first aid kits through, and they still thank us for it.', art: 'relief', tint: 'tintSand' },
-    { title: 'Period care drive, Surat', text: 'A sanitary pad distribution drive in Surat, putting period products straight into the hands of the women and girls who needed them.', art: 'care', tint: 'tintMeadow' },
-    { title: 'Afternoons at an orphanage', text: 'I taught girls about their bodies and hygiene in plain, unembarrassed terms, and the rest of the time went to games.', art: 'class', tint: 'tintSky' },
-  ],
+  // The Volunteering page. art: truck | sapling | rain | relief | care | class (small animated drawings)
+  volunteering: {
+    intro: "Things I keep showing up for, some of them since I was nine.",
+    items: [
+      { title: 'Ganesh Visarjan seva', text: 'Free food and water for the crews of more than 400 trucks on the immersion route, handed out on the roadside as the processions rolled past.', art: 'truck', tint: 'tintSand' },
+      { title: 'Planting and clean-ups', text: "I've been running plantation and cleanliness drives since I was nine. It started small and simply never stopped.", art: 'sapling', tint: 'tintMeadow' },
+      { title: 'Rain on the main roads', text: 'When heavy rain floods the main roads, I help stranded bikers and two-wheeler riders get going again, or get safely off the road.', art: 'rain', tint: 'tintSky' },
+      { title: 'Flood relief, Bengal', text: 'During COVID-19 a villager from a flood-hit village in Bengal reached out to us. With Tata Motors we got food and first aid kits through, and they still thank us for it.', art: 'relief', tint: 'tintSand' },
+      { title: 'Period care drive, Surat', text: 'A sanitary pad distribution drive in Surat, putting period products straight into the hands of the women and girls who needed them.', art: 'care', tint: 'tintMeadow' },
+      { title: 'Afternoons at an orphanage', text: 'I taught girls about their bodies and hygiene in plain, unembarrassed terms, and the rest of the time went to games.', art: 'class', tint: 'tintSky' },
+    ],
+  },
 
   // "Writing & posts" on the About page. Profiles without a real link are not shown.
   // To hide a post without deleting it, set hidden: true.

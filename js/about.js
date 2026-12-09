@@ -1,6 +1,5 @@
 // about.js — bio, contact, skills and the "life beyond code" cards.
 import { content as C, initPage, txt, esc, link, tags, decorate, icon, isPlaceholder } from './common.js';
-import { doodle } from './doodles.js';
 
 const companion = initPage('about');
 const P = C.person, $ = s => document.querySelector(s);
@@ -25,12 +24,6 @@ $('#beyond').innerHTML = C.beyond.map((c, i) => {
   return `<div ${attrs}>${inner}${c.href ? `<p class="go">${txt(c.href)}</p>` : ''}</div>`;
 }).join('');
 
-// volunteering: two lines each, with a small animated drawing
-if (C.volunteering?.length) {
-  $('#volunteering').hidden = false;
-  $('#vol-list').innerHTML = C.volunteering.map((v, i) => `<div class="card" data-sketch="rect" data-fill="${esc(v.tint || 'tintSky')}" data-seed="${120 + i * 4}">
-    ${doodle(v.art)}<h3>${txt(v.title)}</h3><p>${txt(v.text)}</p></div>`).join('');
-}
 
 // writing & posts: profiles with a real link, and every post not marked hidden
 const W = C.writing || {}, profs = (W.profiles || []).filter(p => p.href && !isPlaceholder(p.href));
