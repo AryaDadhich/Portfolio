@@ -246,15 +246,36 @@ export default {
     // Each expedition: a line or two and its photos. Put photos in assets/treks/<folder>/ and list them in `photos`.
     expeditions: [
       { name: 'Spiti Valley', where: 'Lahaul & Spiti, Himachal Pradesh', altitude: 'up to 4,587 m (15,049 ft) at Komic', when: '2026', folder: 'spiti-valley',
-        text: 'A high cold desert of mud-walled villages and cliff-top monasteries, where even the road climbs past 4,500 m. Thin air, enormous skies, very little green.', photos: [] },
+        text: 'A high cold desert of mud-walled villages and cliff-top monasteries, where even the road climbs past 4,500 m. Thin air, enormous skies, very little green.', photos: [
+          { src: 'assets/treks/spiti-valley/01.jpg', alt: "At the Komic sign: highest village with a motorable road, 4,587 m", caption: 'Komic, 4,587 m' },
+          { src: 'assets/treks/spiti-valley/02.jpg', alt: "Standing above a road that winds through snow-streaked Spiti mountains", caption: 'The road up' },
+          { src: 'assets/treks/spiti-valley/03.jpg', alt: "In a checked shawl, with Key Monastery on its hill behind", caption: 'Key Monastery' },
+        ] },
       { name: 'Miyar Valley Trek', where: 'Lahaul, Himachal Pradesh', altitude: '~4,000 m (13,100 ft)', when: '2025', folder: 'miyar-valley',
-        text: 'A remote, S-shaped valley between the Pir Panjal and Zanskar ranges: wildflower meadows, braided glacial streams, and hardly another trekker on the trail.', photos: [] },
+        text: 'A remote, S-shaped valley between the Pir Panjal and Zanskar ranges: wildflower meadows, braided glacial streams, and hardly another trekker on the trail.', photos: [
+          { src: 'assets/treks/miyar-valley/01.jpg', alt: "Drinking straight from a clear glacial stream in Miyar Valley", caption: 'Glacier water' },
+          { src: 'assets/treks/miyar-valley/02.jpg', alt: "Arya in a wide green meadow, mountains closing in at the end of the valley", caption: 'The open valley' },
+          { src: 'assets/treks/miyar-valley/03.jpg', alt: "Arya with a backpack on the trail, the valley and its stream below", caption: 'On the trail' },
+        ] },
       { name: 'Reverse Waterfall Hike', where: 'Naneghat, near Junnar, Maharashtra', altitude: '854 m (2,800 ft)', when: '2025', folder: 'reverse-waterfall',
-        text: 'In the monsoon the wind at Naneghat blows hard enough to throw the waterfall back up the cliff. A short climb through the Western Ghats to watch water fall upwards.', photos: [] },
+        text: 'In the monsoon the wind at Naneghat blows hard enough to throw the waterfall back up the cliff. A short climb through the Western Ghats to watch water fall upwards.', photos: [
+          { src: 'assets/treks/reverse-waterfall/01.jpg', alt: "Arya jumping with arms wide in a green monsoon meadow at Naneghat", caption: 'Monsoon green' },
+          { src: 'assets/treks/reverse-waterfall/02.jpg', alt: "A group sitting together on wet rocks in the mist", caption: 'The whole crew' },
+          { src: 'assets/treks/reverse-waterfall/03.jpg', alt: "Friends walking through fog past a bare tree", caption: 'Into the mist' },
+        ] },
       { name: 'Sar Pass Trek', where: 'Parvati Valley, Kullu, Himachal Pradesh', altitude: '4,200 m (13,800 ft)', when: '2024', folder: 'sar-pass',
-        text: 'From Kasol up through forest, mountain villages and snowfields to a 4,200 m pass, then a long slide down the snow on the other side.', photos: [] },
+        text: 'From Kasol up through forest, mountain villages and snowfields to a 4,200 m pass, then a long slide down the snow on the other side.', photos: [
+          { src: 'assets/treks/sar-pass/01.jpg', alt: "Arya in a beanie and down jacket, snow peaks behind", caption: 'Snow peaks' },
+          { src: 'assets/treks/sar-pass/02.jpg', alt: "Posing on a forest trail on the way up", caption: 'Through the forest' },
+          { src: 'assets/treks/sar-pass/03.jpg', alt: "Arya with a trekking pole on a rocky ridge above the valleys", caption: 'Above the valley' },
+        ] },
       { name: 'Lohagad & Visapur Fort Hike', where: 'Near Lonavala, Pune district, Maharashtra', altitude: '1,084 m (3,556 ft) at Visapur', when: '2014', folder: 'lohagad-visapur',
-        text: 'Twin Maratha hill forts joined by a ridge in the Sahyadris. Old stone gateways, monsoon mist, and wide views over the valleys below.', photos: [] },
+        text: 'Twin Maratha hill forts joined by a ridge in the Sahyadris. Old stone gateways, monsoon mist, and wide views over the valleys below.', photos: [
+          { src: 'assets/treks/lohagad-visapur/01.jpg', alt: "A line of hikers climbing a grassy slope", caption: 'Up the slope' },
+          { src: 'assets/treks/lohagad-visapur/02.jpg', alt: "The group resting on the old fort wall", caption: 'On the fort walls' },
+          { src: 'assets/treks/lohagad-visapur/03.jpg', alt: "The group in a carved stone gateway of the fort", caption: 'At the gate' },
+          { src: 'assets/treks/lohagad-visapur/04.jpg', alt: "Walking through the hills with the sun low behind", caption: 'Heading home' },
+        ] },
       { name: 'Aravalli Ranges Hike', where: 'Aravalli Range, Rajasthan', altitude: '', when: '2012', folder: 'aravalli',
         text: 'The earliest hike on this list, in one of the oldest mountain ranges on Earth.', photos: [] },
     ],
