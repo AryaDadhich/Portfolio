@@ -10,7 +10,7 @@ export default {
     siteTitle: 'Arya Dadhich — Data & ML Engineer',
     description:
       'Portfolio of Arya Dadhich, a data engineer and ML practitioner: data pipelines on AWS, computer vision, and analytical models, with interactive project demos.',
-    siteUrl: '[ADD: site URL once deployed]', // used for the og:url tag only
+    siteUrl: 'https://portfoliowebsite-ten-puce.vercel.app/', // used for the og:url tag only
   },
 
   // Extracted from the portrait photo with tools/extract-palette.mjs (colorthief).
@@ -45,7 +45,7 @@ export default {
     email: 'aryadadhichwp@gmail.com',
     linkedin: 'https://www.linkedin.com/in/aryadadhich/',
     github: 'https://github.com/AryaDadhich',
-    location: '[ADD: current city]',
+    location: 'Bengaluru, India',
     photo: 'assets/portrait.jpg',
     cv: 'assets/Arya_Dadhich_CV.pdf',
     bio: [
@@ -53,7 +53,7 @@ export default {
       'At ZS Associates I designed and maintained pipelines across the full data lifecycle, from landing through standardised and normalised layers to MDM, on AWS (S3, Glue, Athena, EMR) with Apache Airflow. Before that, at Marico, I shipped an object detection system that identifies over 50 SKUs on retail shelves and built regression models for trade-offer optimisation.',
       'I hold an Integrated MTech in Computer Science Engineering (Business Analytics) from Vellore Institute of Technology. Outside work I have led a 20+ member dramatics club, reached the top 100 of the Rakuten RAKATHON, and trek at high altitude.',
     ],
-    status: '[ADD: one line on what you are doing now / what roles you are open to]',
+    status: 'Now looking for machine learning and computer vision roles, ideally at space-tech and deep-tech startups, or anywhere the work makes a real difference.',
   },
 
   // ── Home ───────────────────────────────────────────────────────────────────
@@ -66,10 +66,10 @@ export default {
     aboutNodeLabel: 'About me',
     // One line under each intro stage (dot, scatter plot, neural network, trail), plus a small hint.
     captions: [
-      { line: 'Every dataset starts as a single point.', hint: 'Scroll, pinch or press ↓ to zoom in' },
-      { line: 'Zoom in and one point becomes many. Each dot is a project I built.', hint: 'Hover a dot to peek · keep zooming' },
-      { line: 'Connect the points and they start to learn. These nodes are me outside work.', hint: 'Hover a node · keep zooming' },
-      { line: 'Learning is a climb. Each star is a stop on my way.', hint: 'Hover a star · zoom once more to meet me' },
+      { line: 'Every dataset begins with a single point.', hint: 'scroll or pinch to zoom in', hintTouch: 'pinch or swipe up to zoom in' },
+      { line: 'Scattered experiments, forming a pattern.' },
+      { line: 'The hidden layers connecting who I am.' },
+      { line: 'Tracing the path from where I started to here.' },
     ],
     bullets: [
       { label: 'Projects', href: 'projects.html', tint: 'tintSky', icon: 'nodes' },
@@ -100,7 +100,7 @@ export default {
         'Backed by a multi-database architecture storing user gesture profiles and session data.',
       ],
       tags: ['Python', 'OpenCV', 'MediaPipe', 'PyAutoGUI', 'MySQL', 'MongoDB', 'Cassandra', 'Oracle GCP'],
-      links: [{ label: 'GitHub', href: '[ADD: GitHub repo URL]' }],
+      links: [{ label: 'GitHub', href: 'https://github.com/AryaDadhich/PosePlay' }],
       // demo is optional. title = the small heading, note = a disclaimer (shown in brackets, small and muted).
       demo: {
         module: 'pose',
@@ -163,7 +163,7 @@ export default {
         'Dashboard built with Python, Pandas and Streamlit with an HTML/CSS front end.',
       ],
       tags: ['Python', 'Pandas', 'Streamlit', 'HTML/CSS', 'Tableau', 'Power BI', 'Plotly', 'ggplot2', 'Matplotlib', 'Seaborn'],
-      links: [{ label: 'GitHub', href: '[ADD: GitHub repo URL]' }],
+      links: [{ label: 'GitHub', href: 'https://github.com/AryaDadhich/Buzzinga-Movie-Recommender-System-with-Memes' }],
       demo: {
         module: 'recommender',
         title: 'Pick what you like',
@@ -183,7 +183,7 @@ export default {
         'Outcome: 20% reduction in diagnostic errors.',
       ],
       tags: ['MATLAB', 'Image Processing Toolbox', 'Segmentation', 'Classification'],
-      links: [{ label: 'GitHub', href: '[ADD: GitHub repo URL]' }],
+      links: [], // no public repo found for this one
     },
   ],
 
@@ -201,12 +201,23 @@ export default {
   // tint: tintSky | tintMeadow | tintSand. Leave href as '' for a card with no link.
   beyond: [
     { title: 'Trekking', text: 'High-altitude treks reaching 15,000 ft. Photos and a list of expeditions.', href: 'trekking.html', icon: 'mountain', tint: 'tintSky' },
-    { title: 'Vlogs & writing', text: '[ADD: one line about your vlogs or writing]', href: '[ADD: vlog / blog URL]', icon: 'play', tint: 'tintSand' },
+    { title: 'Writing & posts', text: 'Notes and posts on LinkedIn, X and Substack. A few of them are just below.', href: '', icon: 'book', tint: 'tintSand' },
     { title: 'Theatre', text: 'General Secretary of the Dramatics Club at VIT; performed at inter-collegiate festivals at IITs and NITs.', href: '', icon: 'curtain', tint: 'tintMeadow' },
     { title: 'Volunteering', text: 'Helphen India: menstrual hygiene access and a cross-state flood relief effort during COVID-19.', href: '', icon: 'sprout', tint: 'tintSky' },
-    { title: 'Reading & yoga', text: '[ADD: a favourite book or what you practise]', href: '', icon: 'book', tint: 'tintSand' },
-    { title: '[OTHER: e.g. photography]', text: '[ADD: description]', href: '[ADD: link]', icon: 'plus', tint: 'tintMeadow' },
   ],
+
+  // "Writing & posts" on the About page. Profiles without a real link are not shown.
+  // To hide a post without deleting it, set hidden: true.
+  writing: {
+    profiles: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aryadadhich/' },
+      { label: 'X (Twitter)', href: '[ADD: x.com profile URL]' },
+      { label: 'Substack', href: '[ADD: substack URL]' },
+    ],
+    posts: [
+      // { platform: 'LinkedIn', title: 'Post title', date: 'Nov 2026', text: 'One line about it', href: 'https://…', hidden: false },
+    ],
+  },
 
   // ── Trekking page ──────────────────────────────────────────────────────────
   trekking: {
@@ -216,8 +227,12 @@ export default {
       // { src: 'assets/trek-02.jpg', alt: '…', caption: '…' },
     ],
     expeditions: [
-      { name: '[ADD: expedition name]', where: '[ADD: region]', altitude: '[ADD: altitude]', when: '[ADD: year]' },
-      { name: '[ADD: expedition name]', where: '[ADD: region]', altitude: '[ADD: altitude]', when: '[ADD: year]' },
+      { name: 'Spiti Valley', where: 'Lahaul & Spiti, Himachal Pradesh', altitude: 'up to 4,587 m (15,049 ft), Komic', when: '2026' },
+      { name: 'Miyar Valley Trek', where: 'Lahaul, Himachal Pradesh', altitude: '~4,000 m (13,100 ft)', when: '2025' },
+      { name: 'Reverse Waterfall Hike', where: 'Naneghat, near Junnar, Maharashtra', altitude: '854 m (2,800 ft)', when: '2025' },
+      { name: 'Sar Pass Trek', where: 'Parvati Valley, Kullu, Himachal Pradesh', altitude: '4,200 m (13,800 ft)', when: '2024' },
+      { name: 'Lohagad & Visapur Fort Hike', where: 'Near Lonavala, Pune district, Maharashtra', altitude: '1,084 m (3,556 ft), Visapur', when: '2014' },
+      { name: 'Aravalli Ranges Hike', where: 'Aravalli Range, Rajasthan', altitude: '[ADD: altitude]', when: '2012' },
     ],
   },
 
@@ -264,17 +279,6 @@ export default {
         'Supported production deployments and environment migrations, and translated business requirements into pipeline specifications with cross-functional teams.',
       ],
       tags: ['Python', 'SQL (Athena)', 'AWS S3', 'Glue', 'EMR', 'Airflow', 'Git'],
-    },
-    // The LAST entry is the star at the summit of the home trail: keep your current role here.
-    {
-      kind: 'Now',
-      title: '[ADD: current role]',
-      org: '[ADD: organisation]',
-      when: '[ADD: start date] – present',
-      where: '',
-      tint: 'accent',
-      points: ['[ADD: one or two lines on what you do in this role]'],
-      tags: [],
     },
   ],
 

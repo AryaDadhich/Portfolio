@@ -22,6 +22,16 @@ $('#beyond').innerHTML = C.beyond.map((c, i) => {
   }
   return `<div ${attrs}>${inner}${c.href ? `<p class="go">${txt(c.href)}</p>` : ''}</div>`;
 }).join('');
+
+// writing & posts: profiles with a real link, and every post not marked hidden
+const W = C.writing || {}, profs = (W.profiles || []).filter(p => p.href && !isPlaceholder(p.href));
+const posts = (W.posts || []).filter(p => !p.hidden && p.href && !isPlaceholder(p.href));
+if (profs.length || posts.length) {
+  $('#posts').hidden = false;
+  $('#profiles').innerHTML = profs.map(p => link(p.label, p.href)).join('');
+  $('#post-list').innerHTML = posts.map((p, i) => `<a class="post" href="${esc(p.href)}" target="_blank" rel="noopener" data-sketch="rect" data-fill="${esc(p.tint || ['tintSky', 'tintMeadow', 'tintSand'][i % 3])}" data-seed="${80 + i * 3}">
+    <p class="p-meta">${esc([p.platform, p.date].filter(Boolean).join(' · '))}</p><h3>${esc(p.title)}</h3>${p.text ? `<p>${esc(p.text)}</p>` : ''}</a>`).join('');
+}
 decorate();
 
 companion.accessory('pack');   // it carries a rucksack on this page
