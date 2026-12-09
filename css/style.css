@@ -437,3 +437,21 @@ svg.doodle rect { rx: 2; }
 @media (max-width: 720px) { .trek, .trek:nth-child(even):not(.no-photos) { grid-template-columns: 1fr; } .trek:nth-child(even) .t-text { order: 0; } .trek .t-photos { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .hs.flag .hs-label { bottom: calc(100% + 16px); }
 .hs.flag::before { opacity: 0; }
+
+/* trek photos: click to open full size */
+a.zoomable { display: block; cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 56px 64px; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(4px); animation: lb-in .2s ease; }
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; }
+.lightbox img { max-width: min(92vw, 1400px); max-height: calc(100vh - 140px); width: auto; height: auto; object-fit: contain; border: 1.3px solid var(--ink); border-radius: 4px 6px 5px 7px; background: var(--paper-deep); padding: 8px; }
+.lightbox figcaption { font: 600 1.4rem var(--hand); margin-top: 10px; color: var(--ink); }
+.lb-btn { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 1.3px solid var(--ink); background: var(--paper); color: var(--ink); font: 400 1.7rem/1 var(--body); cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.lb-btn:hover { background: var(--tint-sky); }
+.lb-close { top: 14px; right: 14px; }
+.lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+.lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
+html.lb-open, html.lb-open body { overflow: hidden; }
+@keyframes lb-in { from { opacity: 0; } }
+@media (max-width: 600px) { .lightbox { padding: 60px 8px; } .lb-prev, .lb-next { top: auto; bottom: 12px; transform: none; } .lb-prev { left: calc(50% - 56px); } .lb-next { right: calc(50% - 56px); } }
+@media (prefers-reduced-motion: reduce) { .lightbox { animation: none; } }

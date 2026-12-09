@@ -242,10 +242,6 @@ export default {
   // ── Trekking page ──────────────────────────────────────────────────────────
   trekking: {
     intro: 'I have completed multiple high-altitude treks, reaching up to 15,000 ft. They take sustained endurance, patience and disciplined preparation, which is most of what good engineering takes too.',
-    photos: [
-      { src: 'assets/trek-01.jpg', alt: 'Arya standing in a high-altitude valley with snow peaks behind', caption: '' },
-      // { src: 'assets/trek-02.jpg', alt: '…', caption: '…' },
-    ],
     // Each expedition: a line or two and its photos. Put photos in assets/treks/<folder>/ and list them in `photos`.
     expeditions: [
       { name: 'Spiti Valley', where: 'Lahaul & Spiti, Himachal Pradesh', altitude: 'up to 4,587 m (15,049 ft) at Komic', when: '2026', folder: 'spiti-valley',
