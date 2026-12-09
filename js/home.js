@@ -88,47 +88,70 @@ const hsMiles = C.timeline.slice(0, N - 2);
 // the last milestone (the current role) is the summit; the earlier ones sit lower, below the trekker
 const MILE_NODES = hsMiles.map((_, i, a) => (i === a.length - 1 ? N - 1 : a.length === 2 ? 2 : Math.round(2 + (11 * i) / (a.length - 2))));
 const HOT = [
-  ...hsProjects.map((p, i) => ({ stage: 1, node: Math.min(N - 1, Math.floor(((i + 0.5) / hsProjects.length) * N)), kind: 'Project', label: shortTitle(p.title), href: `projects.html#${p.id}`, tint: 'tintSky' })),
+  ...hsProjects.map((p, i) => ({ stage: 1, node: Math.min(N - 1, Math.floor(((i + 0.5) / hsProjects.length) * N)), kind: 'Project', label: p.short || shortTitle(p.title), full: p.title, href: `projects.html#${p.id}`, tint: 'tintSky' })),
   ...hsStories.map((s, i) => ({ stage: 2, node: STORY_NODES[i], kind: 'Story', label: s.title, href: s.href && !isPlaceholder(s.href) ? s.href : 'about.html#beyond', tint: s.tint || 'tintMeadow' })),
   { stage: 2, node: ABOUT_NODE, kind: '', label: C.home.aboutNodeLabel || 'About me', href: 'about.html', tint: 'tintMeadow', big: true },
-  ...hsMiles.map((m, i) => ({ stage: 3, node: MILE_NODES[i], kind: 'Milestone', label: `${m.org} · ${m.title} · ${m.when}`, href: `experience.html#stop-${i}`, tint: m.tint || 'tintSand' })),
+  ...hsMiles.map((m, i) => ({ stage: 3, node: MILE_NODES[i], kind: 'Milestone', label: m.short || m.org, full: `${m.org} · ${m.title} · ${m.when}`, href: `experience.html#stop-${i}`, tint: m.tint || 'tintSand' })),
 ];
 const hot = document.createElement('nav');
 hot.id = 'hotspots';
 hot.setAttribute('aria-label', 'Shortcuts in this drawing');
 hot.innerHTML = HOT.map(h => {
   const ext = /^https?:/.test(h.href);
-  return `<a class="hs s${h.stage}${h.big ? ' big' : ''}" href="${esc(h.href)}" ${ext ? 'target="_blank" rel="noopener"' : `data-zoom="in" data-tint="${esc(h.tint)}"`} aria-label="${esc((h.kind ? h.kind + ': ' : '') + h.label)}" inert><span class="hs-label" aria-hidden="true">${esc(h.label)}</span></a>`;
+  return `<a class="hs s${h.stage}${h.big ? ' big' : ''}" href="${esc(h.href)}" ${ext ? 'target="_blank" rel="noopener"' : `data-zoom="in" data-tint="${esc(h.tint)}"`} aria-label="${esc((h.kind ? h.kind + ': ' : '') + (h.full || h.label))}" inert><span class="hs-label" aria-hidden="true"><span class="hs-short">${esc(h.label)}</span>${h.full && h.full !== h.label ? `<span class="hs-full">${esc(h.full)}</span>` : ''}</span></a>`;
 }).join('');
 scene.insertBefore(hot, finale);
 
 // one line of text per intro stage, so a visitor knows what they are looking at and that they can zoom
 const capEl = document.createElement('p');
 capEl.id = 'stage-cap'; capEl.setAttribute('aria-hidden', 'true');
-capEl.innerHTML = '<span class="c-line"></span><span class="c-hint"></span>';
-scene.insertBefore(capEl, finale);
+capEl.innerHTML = '<span class="c-line"></span>';
+const hintEl = document.createElement('p');
+hintEl.id = 'stage-hint'; hintEl.setAttribute('aria-hidden', 'true');
+scene.insertBefore(capEl, finale); scene.insertBefore(hintEl, finale);
 const coarse = matchMedia('(pointer: coarse)');
 function setCaption(n) {
   const c = (C.home.captions || [])[n];
   capEl.dataset.stage = n;
-  if (!c) { capEl.classList.remove('on'); return; }
+  if (!c) { capEl.classList.remove('on'); hintEl.textContent = ''; return; }
   let hint = c.hint || '';
   if (coarse.matches && c.hintTouch) hint = c.hintTouch;
   capEl.querySelector('.c-line').textContent = c.line;
-  capEl.querySelector('.c-hint').textContent = hint;
-  capEl.querySelector('.c-hint').hidden = !hint;
+  hintEl.textContent = hint;
 }
 const hsEls = [...hot.children];
 let hotActive = -1, lastPointer = 'mouse';
 hot.addEventListener('pointerdown', e => { lastPointer = e.pointerType; });
-// touch has no hover: the first tap shows the label, the second opens it
+// a label that had no room is hidden until hover; on touch the first tap shows it, the second opens it
 hot.addEventListener('click', e => {
   const a = e.target.closest('.hs');
-  if (!a || lastPointer !== 'touch' || a.classList.contains('armed')) return;
+  if (!a || !a.classList.contains('quiet') || lastPointer !== 'touch' || a.classList.contains('armed')) return;
   e.preventDefault();
   hsEls.forEach(x => x.classList.remove('armed'));
   a.classList.add('armed');
 });
+// keep the always-on labels from overlapping each other, the caption or the screen edge:
+// try above the dot, then below it, and if neither fits, show it only on hover
+const hits = (a, b) => a.left < b.right + 4 && b.left < a.right + 4 && a.top < b.bottom + 1 && b.top < a.bottom + 1;
+function placeLabels() {
+  const taken = [];
+  const cap = capEl.querySelector('.c-line');
+  if (capEl.classList.contains('on') || target === hotActive) taken.push(cap.getBoundingClientRect());
+  const live = hsEls.filter(el => el.classList.contains('on'));
+  live.sort((a, b) => b.classList.contains('big') - a.classList.contains('big'));
+  for (const el of live) {
+    el.classList.remove('below', 'quiet');
+    const lab = el.querySelector('.hs-label');
+    const fits = () => {
+      const r = lab.getBoundingClientRect(), box = { left: r.left, right: r.right, top: r.top - 2, bottom: r.bottom };
+      return r.left >= 2 && r.right <= w - 2 && r.top >= 2 && r.bottom <= h - 2 && !taken.some(t => hits(box, t)) ? box : null;
+    };
+    let box = fits();
+    if (!box) { el.classList.add('below'); box = fits(); }
+    if (!box) { el.classList.remove('below'); el.classList.add('quiet'); continue; }
+    taken.push(box);
+  }
+}
 
 // ── canvas ──────────────────────────────────────────────────────────────────
 let w = 0, h = 0, ux = 1, uy = 1, u = 1, cx = 0, cy = 0, col = {};
@@ -384,7 +407,8 @@ function dom() {
   finale.classList.toggle('live', live);
   if (live) typeHeadline(); else if (t < 3.3 && (typedDone || typing)) resetHeadline();
   // caption: shown only while a stage 0-3 is at rest
-  capEl.classList.toggle('on', target <= 3 && Math.abs(t - target) < 0.12 && !!(C.home.captions || [])[target]);
+  const capOn = target <= 3 && Math.abs(t - target) < 0.12 && !!(C.home.captions || [])[target];
+  capEl.classList.toggle('on', capOn); hintEl.classList.toggle('on', capOn && !!hintEl.textContent);
   // hotspots are live only while their stage is at rest, so a transition can always be interrupted
   const active = target >= 1 && target <= 3 && Math.abs(t - target) < 0.04 ? target : 0;
   if (active !== hotActive) {
@@ -397,6 +421,7 @@ function dom() {
       el.style.left = pos[0] + 'px'; el.style.top = pos[1] + 'px';
       el.classList.toggle('edge-l', pos[0] < w * 0.3); el.classList.toggle('edge-r', pos[0] > w * 0.7);
     });
+    if (active) requestAnimationFrame(placeLabels);
   }
 }
 

@@ -90,6 +90,7 @@ export default {
   projects: [
     {
       id: 'gesture',
+      short: 'Gesture Control', // label on the home scatter plot
       title: 'Gesture-Based Upper-Body Recognition for Virtual Game Interfaces',
       period: 'Dec 2021 – Mar 2022',
       context: 'Self-learning project · Computer vision · Human-computer interaction',
@@ -118,6 +119,7 @@ export default {
     },
     {
       id: 'shelf',
+      short: 'Share of Shelf', // label on the home scatter plot
       title: 'Share of Shelf — Modern Trade',
       period: 'Jan 2024 – Jul 2024',
       context: 'AI/ML Intern, Marico Limited · Computer vision',
@@ -139,6 +141,7 @@ export default {
     },
     {
       id: 'trade',
+      short: 'Trade Offers', // label on the home scatter plot
       title: 'Trade Offer Optimisation',
       period: 'Jan 2024 – Jul 2024',
       context: 'AI/ML Intern, Marico Limited · Statistical modelling',
@@ -153,6 +156,7 @@ export default {
     },
     {
       id: 'recommender',
+      short: 'Movie Recommender', // label on the home scatter plot
       title: 'Meme-Enhanced Hybrid Movie Recommender with Cold Start Resolution',
       period: 'Dec 2022 – Mar 2023',
       context: 'Self-learning project · Recommender systems',
@@ -173,6 +177,7 @@ export default {
     },
     {
       id: 'renal',
+      short: 'Kidney Stone Detection', // label on the home scatter plot
       title: 'Detection of Renal Calculi (Kidney Stones)',
       period: 'Jul 2021 – Dec 2021',
       context: 'Self-learning project · Medical image processing',
@@ -243,6 +248,7 @@ export default {
       kind: 'Education',
       title: 'Integrated MTech, Computer Science Engineering',
       org: 'Vellore Institute of Technology',
+      short: 'VIT', // label on the home trail
       when: '2019 – 2024',
       where: '',
       tint: 'tintSand',

@@ -353,14 +353,13 @@ body.arrive-out #finale .f-col { animation: zoom-back2 .9s var(--ease) both; }
 @media (prefers-reduced-motion: reduce) { .trail path.t-line { transition: none; } }
 
 /* one-line caption under each intro stage of the home scene */
-#stage-cap { position: absolute; left: 50%; bottom: max(28px, 6vh); transform: translate(-50%, 6px); z-index: 4; margin: 0; width: max-content; max-width: min(92vw, 620px); text-align: center; pointer-events: none; opacity: 0; transition: opacity .35s ease, transform .45s var(--ease); background: color-mix(in srgb, var(--paper) 82%, transparent); border-radius: 14px; padding: .35em .9em .45em; }
+#stage-cap { position: absolute; left: 50%; top: max(64px, 9vh); transform: translate(-50%, -6px); z-index: 4; margin: 0; width: max-content; max-width: min(90vw, 960px); text-align: center; pointer-events: none; opacity: 0; transition: opacity .35s ease, transform .45s var(--ease); }
 #stage-cap.on { opacity: 1; transform: translate(-50%, 0); transition-delay: .1s; }
-#stage-cap .c-line { display: block; font: 600 clamp(1.35rem, 2.6vw, 1.7rem)/1.2 var(--hand); color: var(--ink); }
-#stage-cap .c-hint { display: block; margin-top: .1em; font: 500 1.1rem/1.3 var(--hand); color: var(--ink-soft); }
-#stage-cap .c-hint[hidden] { display: none; }
-#stage-cap[data-stage="0"] .c-hint { animation: cap-breathe 2.8s ease-in-out infinite; }
+#stage-cap .c-line { display: block; font: 600 clamp(1.5rem, 3vw, 2rem)/1.2 var(--hand); color: var(--ink); background: color-mix(in srgb, var(--paper) 80%, transparent); border-radius: 14px; padding: .1em .6em; }
+#stage-hint { position: absolute; left: 50%; bottom: max(24px, 5vh); transform: translateX(-50%); z-index: 4; margin: 0; pointer-events: none; font: 500 1.2rem/1.3 var(--hand); color: var(--ink-soft); opacity: 0; transition: opacity .35s ease; }
+#stage-hint.on { opacity: 1; animation: cap-breathe 2.8s ease-in-out infinite; }
 @keyframes cap-breathe { 50% { opacity: .45; } }
-@media (prefers-reduced-motion: reduce) { #stage-cap[data-stage="0"] .c-hint { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #stage-hint.on { animation: none; } }
 
 /* writing & posts (about page) */
 .profiles { display: flex; flex-wrap: wrap; gap: .5em 1.4em; margin: 0 0 1.2em; }
@@ -369,3 +368,15 @@ body.arrive-out #finale .f-col { animation: zoom-back2 .9s var(--ease) both; }
 .post .p-meta { font-size: .8rem; color: var(--ink-soft); margin: 0 0 .3em; }
 .post h3 { font-size: 1.35rem; margin: 0 0 .3em; }
 .post p { margin: 0; font-size: .92rem; }
+
+/* dot labels are always shown; hover or focus adds the longer text */
+.hs.on .hs-label { opacity: 1; transform: translate(-50%, 0); }
+.hs.on.edge-l .hs-label, .hs.on.edge-r .hs-label { transform: none; }
+.hs-label .hs-full { display: none; }
+.hs:hover .hs-label .hs-short, .hs:focus-visible .hs-label .hs-short { display: none; }
+.hs:hover .hs-label .hs-full, .hs:focus-visible .hs-label .hs-full { display: inline; }
+@media (pointer: coarse) { .hs .hs-label .hs-full { display: none !important; } .hs .hs-label .hs-short { display: inline !important; } }
+.hs.below .hs-label { bottom: auto; top: calc(100% - 2px); }
+.hs.on.quiet .hs-label { opacity: 0; }
+.hs.on.quiet:hover .hs-label, .hs.on.quiet:focus-visible .hs-label, .hs.on.quiet.armed .hs-label { opacity: 1; }
+.hs.quiet::before { opacity: .75; }
