@@ -351,3 +351,12 @@ body.arrive-out #finale .f-col { animation: zoom-back2 .9s var(--ease) both; }
 }
 .trail path.t-line { transition: stroke-dashoffset .7s ease-out; }
 @media (prefers-reduced-motion: reduce) { .trail path.t-line { transition: none; } }
+
+/* one-line caption under each intro stage of the home scene */
+#stage-cap { position: absolute; left: 50%; bottom: max(28px, 6vh); transform: translate(-50%, 6px); z-index: 4; margin: 0; width: max-content; max-width: min(92vw, 620px); text-align: center; pointer-events: none; opacity: 0; transition: opacity .35s ease, transform .45s var(--ease); background: color-mix(in srgb, var(--paper) 82%, transparent); border-radius: 14px; padding: .35em .9em .45em; }
+#stage-cap.on { opacity: 1; transform: translate(-50%, 0); transition-delay: .1s; }
+#stage-cap .c-line { display: block; font: 600 clamp(1.35rem, 2.6vw, 1.7rem)/1.2 var(--hand); color: var(--ink); }
+#stage-cap .c-hint { display: block; margin-top: .25em; font: 400 .8rem/1.4 var(--body); color: var(--ink-soft); letter-spacing: .02em; }
+#stage-cap[data-stage="0"] .c-hint { animation: cap-breathe 2.8s ease-in-out infinite; }
+@keyframes cap-breathe { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { #stage-cap[data-stage="0"] .c-hint { animation: none; } }

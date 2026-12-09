@@ -68,6 +68,14 @@ const P3 = Array.from({ length: N }, (_, i) => {
 });
 const MAIN = [[-560, 330], [-330, 60], [-250, 120], [-90, -90], [-30, -40], SUMMIT, [250, -120], [310, -170], [470, 90], [560, 330]];
 const FAR = [[-640, 330], [-480, 0], [-400, 90], [-340, 40], [-200, 210], [200, 210], [360, -10], [430, -70], [520, 60], [640, 330]];
+// 1 · hand-drawn "breathing" strokes around the dot, hinting that it can be zoomed into
+const RAYS = [
+  [[-210, -55], [-165, -78], [-110, -80], [-60, -70], [-25, -48]],
+  [[52, -76], [80, -98], [112, -118], [148, -140]],
+  [[105, 14], [140, 2], [180, -12], [232, -18]],
+  [[-48, 28], [-95, 42], [-150, 60], [-206, 80]],
+  [[8, 92], [22, 140], [40, 190], [62, 242]],
+];
 const SNOW = [[92, -196], [118, -214], [146, -190], [176, -216], [206, -186]];
 
 // ── interactive stages: content attached to dots, nodes and trail markers ───
@@ -95,6 +103,22 @@ hot.innerHTML = HOT.map(h => {
   return `<a class="hs s${h.stage}${h.big ? ' big' : ''}" href="${esc(h.href)}" ${ext ? 'target="_blank" rel="noopener"' : `data-zoom="in" data-tint="${esc(h.tint)}"`} aria-label="${esc((h.kind ? h.kind + ': ' : '') + h.label)}" inert><span class="hs-label" aria-hidden="true">${esc(h.label)}</span></a>`;
 }).join('');
 scene.insertBefore(hot, finale);
+
+// one line of text per intro stage, so a visitor knows what they are looking at and that they can zoom
+const capEl = document.createElement('p');
+capEl.id = 'stage-cap'; capEl.setAttribute('aria-hidden', 'true');
+capEl.innerHTML = '<span class="c-line"></span><span class="c-hint"></span>';
+scene.insertBefore(capEl, finale);
+const coarse = matchMedia('(pointer: coarse)');
+function setCaption(n) {
+  const c = (C.home.captions || [])[n];
+  capEl.dataset.stage = n;
+  if (!c) { capEl.classList.remove('on'); return; }
+  let hint = c.hint || '';
+  if (coarse.matches) hint = hint.replace(/Scroll, pinch or press ↓/, 'Pinch or swipe up').replace(/Hover/g, 'Tap');
+  capEl.querySelector('.c-line').textContent = c.line;
+  capEl.querySelector('.c-hint').textContent = hint;
+}
 const hsEls = [...hot.children];
 let hotActive = -1, lastPointer = 'mouse';
 hot.addEventListener('pointerdown', e => { lastPointer = e.pointerType; });
@@ -193,6 +217,25 @@ function draw(now) {
   const A = a => { ctx.globalAlpha = clamp(alpha * a); };
   ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = col.ink;
 
+  // 1 · breathing strokes around the dot (fade out as soon as the zoom starts)
+  if (t < 0.35) {
+    const still = reduced.matches;
+    ctx.lineWidth = 1.3 * lw;
+    RAYS.forEach((ray, j) => {
+      const b = still ? 0.5 : 0.5 + 0.5 * Math.sin(now / 950 + j * 1.3);   // 0…1, each stroke on its own breath
+      const [x0, y0] = ray[0], [x1, y1] = ray[ray.length - 1], L = Math.hypot(x1 - x0, y1 - y0);
+      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, d = Math.hypot(mx, my) || 1;
+      const push = (b - 0.5) * 14 + t * 160, grow = 0.88 + 0.14 * b;          // drift outward on the breath, and away on zoom
+      const pts = ray.map(([x, y]) => {
+        const cxr = mx + (x - mx) * grow, cyr = my + (y - my) * grow;
+        return [X(cxr + (mx / d) * push), Y(cyr + (my / d) * push)];
+      });
+      A((0.45 + 0.4 * b) * (1 - clamp(t / 0.3)));
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);              // smooth curve through the points
+      for (let k = 1; k < pts.length - 1; k++) ctx.quadraticCurveTo(pts[k][0], pts[k][1], (pts[k][0] + pts[k + 1][0]) / 2, (pts[k][1] + pts[k + 1][1]) / 2);
+      ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); ctx.stroke();
+    });
+  }
   // 1 · the dot
   if (t < 0.75) {
     const pulse = reduced.matches ? 0 : Math.sin(now / 700) * 0.06 * (1 - clamp(t * 4));
@@ -304,6 +347,7 @@ function ui() {
   if (target !== lastStage) {
     sr.textContent = `Stage ${target + 1} of ${LAST + 1}: ${NAMES[target]}`;
     lastStage = target;
+    setCaption(target);
     hopI = 0; clearInterval(hopT);
     placeCompanion(1000);
     if ((target === 1 || target === 2) && !reduced.matches) hopT = setInterval(() => { hopI++; placeCompanion(650); }, 2600);
@@ -338,6 +382,8 @@ function dom() {
   const live = target === LAST && t > 3.75;
   finale.classList.toggle('live', live);
   if (live) typeHeadline(); else if (t < 3.3 && (typedDone || typing)) resetHeadline();
+  // caption: shown only while a stage 0-3 is at rest
+  capEl.classList.toggle('on', target <= 3 && Math.abs(t - target) < 0.12 && !!(C.home.captions || [])[target]);
   // hotspots are live only while their stage is at rest, so a transition can always be interrupted
   const active = target >= 1 && target <= 3 && Math.abs(t - target) < 0.04 ? target : 0;
   if (active !== hotActive) {

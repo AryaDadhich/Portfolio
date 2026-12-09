@@ -64,6 +64,13 @@ export default {
     //   trail stars    → `timeline`  (oldest at the bottom, the last entry at the summit)
     // Add items to those lists and they appear here automatically (up to 20 / 19 / 18).
     aboutNodeLabel: 'About me',
+    // One line under each intro stage (dot, scatter plot, neural network, trail), plus a small hint.
+    captions: [
+      { line: 'Every dataset starts as a single point.', hint: 'Scroll, pinch or press ↓ to zoom in' },
+      { line: 'Zoom in and one point becomes many. Each dot is a project I built.', hint: 'Hover a dot to peek · keep zooming' },
+      { line: 'Connect the points and they start to learn. These nodes are me outside work.', hint: 'Hover a node · keep zooming' },
+      { line: 'Learning is a climb. Each star is a stop on my way.', hint: 'Hover a star · zoom once more to meet me' },
+    ],
     bullets: [
       { label: 'Projects', href: 'projects.html', tint: 'tintSky', icon: 'nodes' },
       { label: 'About me', href: 'about.html', tint: 'tintMeadow', icon: 'person' },
