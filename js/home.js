@@ -86,19 +86,22 @@ const hsProjects = C.projects.slice(0, N);
 const hsStories = (C.home.stories || C.beyond).filter(b => !isPlaceholder(b.title)).slice(0, STORY_NODES.length);
 const hsMiles = C.timeline.slice(0, N - 2);
 // the last milestone (the current role) is the summit; the earlier ones sit lower, below the trekker
-const MILE_NODES = hsMiles.map((_, i, a) => (i === a.length - 1 ? N - 1 : a.length === 2 ? 2 : Math.round(2 + (11 * i) / (a.length - 2))));
+// milestones run up the trail and the latest one sits just behind the trekker; the summit is left for what's next
+const MILE_NODES = hsMiles.map((_, i, a) => (a.length === 1 ? 16 : Math.round(2 + (14 * i) / (a.length - 1))));
+const SUMMIT_NEXT = C.home.summit;
 const HOT = [
   ...hsProjects.map((p, i) => ({ stage: 1, node: Math.min(N - 1, Math.floor(((i + 0.5) / hsProjects.length) * N)), kind: 'Project', label: p.short || shortTitle(p.title), full: p.title, href: `projects.html#${p.id}`, tint: 'tintSky' })),
   ...hsStories.map((s, i) => ({ stage: 2, node: STORY_NODES[i], kind: 'Story', label: s.title, href: s.href && !isPlaceholder(s.href) ? s.href : 'about.html#beyond', tint: s.tint || 'tintMeadow' })),
   { stage: 2, node: ABOUT_NODE, kind: '', label: C.home.aboutNodeLabel || 'About me', href: 'about.html', tint: 'tintMeadow', big: true },
   ...hsMiles.map((m, i) => ({ stage: 3, node: MILE_NODES[i], kind: 'Milestone', label: m.short || m.org, full: `${m.org} · ${m.title} · ${m.when}`, href: `experience.html#stop-${i}`, tint: m.tint || 'tintSand' })),
+  ...(SUMMIT_NEXT ? [{ stage: 3, node: N - 1, kind: 'Next', label: SUMMIT_NEXT.label, full: SUMMIT_NEXT.full, href: SUMMIT_NEXT.href, tint: 'accent', big: true, flag: true }] : []),
 ];
 const hot = document.createElement('nav');
 hot.id = 'hotspots';
 hot.setAttribute('aria-label', 'Shortcuts in this drawing');
 hot.innerHTML = HOT.map(h => {
   const ext = /^https?:/.test(h.href);
-  return `<a class="hs s${h.stage}${h.big ? ' big' : ''}" href="${esc(h.href)}" ${ext ? 'target="_blank" rel="noopener"' : `data-zoom="in" data-tint="${esc(h.tint)}"`} aria-label="${esc((h.kind ? h.kind + ': ' : '') + (h.full || h.label))}" inert><span class="hs-label" aria-hidden="true"><span class="hs-short">${esc(h.label)}</span>${h.full && h.full !== h.label ? `<span class="hs-full">${esc(h.full)}</span>` : ''}</span></a>`;
+  return `<a class="hs s${h.stage}${h.big ? ' big' : ''}${h.flag ? ' flag' : ''}" href="${esc(h.href)}" ${ext ? 'target="_blank" rel="noopener"' : `data-zoom="in" data-tint="${esc(h.tint)}"`} aria-label="${esc((h.kind ? h.kind + ': ' : '') + (h.full || h.label))}" inert><span class="hs-label" aria-hidden="true"><span class="hs-short">${esc(h.label)}</span>${h.full && h.full !== h.label ? `<span class="hs-full">${esc(h.full)}</span>` : ''}</span></a>`;
 }).join('');
 scene.insertBefore(hot, finale);
 
@@ -134,9 +137,14 @@ hot.addEventListener('click', e => {
 // try above the dot, then below it, and if neither fits, show it only on hover
 const hits = (a, b) => a.left < b.right + 4 && b.left < a.right + 4 && a.top < b.bottom + 1 && b.top < a.bottom + 1;
 function placeLabels() {
-  const taken = [];
+  const taken = [], sr = scene.getBoundingClientRect();   // canvas points are relative to the scene, label boxes to the window
   const cap = capEl.querySelector('.c-line');
   if (capEl.classList.contains('on') || target === hotActive) taken.push(cap.getBoundingClientRect());
+  if (target === 3) {                       // keep the trekker and the summit flag clear
+    const f = 0.92 * (N - 1), i = Math.floor(f), k = f - i, a = nodePos(i, 3), b = nodePos(i + 1, 3);
+    const tx = lerp(a[0], b[0], k), ty = lerp(a[1], b[1], k), sc = Math.max(1, u * 1.35);
+    taken.push({ left: sr.left + tx - 9 * sc, right: sr.left + tx + 9 * sc, top: sr.top + ty - 26 * sc, bottom: sr.top + ty + 2 });
+  }
   const live = hsEls.filter(el => el.classList.contains('on'));
   live.sort((a, b) => b.classList.contains('big') - a.classList.contains('big'));
   for (const el of live) {
@@ -144,7 +152,7 @@ function placeLabels() {
     const lab = el.querySelector('.hs-label');
     const fits = () => {
       const r = lab.getBoundingClientRect(), box = { left: r.left, right: r.right, top: r.top - 2, bottom: r.bottom };
-      return r.left >= 2 && r.right <= w - 2 && r.top >= 2 && r.bottom <= h - 2 && !taken.some(t => hits(box, t)) ? box : null;
+      return r.left >= sr.left + 2 && r.right <= sr.right - 2 && r.top >= sr.top + 2 && r.bottom <= sr.bottom - 2 && !taken.some(t => hits(box, t)) ? box : null;
     };
     let box = fits();
     if (!box) { el.classList.add('below'); box = fits(); }
@@ -318,6 +326,13 @@ function draw(now) {
     if (t > 2.5) {
       A(clamp((t - 2.5) / 0.4)); ctx.lineWidth = 1.2 * lw; ctx.fillStyle = col.sand;
       MILE_NODES.forEach((n, i) => { ctx.beginPath(); wstar(pts[n][0], pts[n][1], Math.max(7, 9 * u), 400 + i * 31); ctx.fill(); ctx.stroke(); });
+      if (SUMMIT_NEXT) {                         // an empty flag on the summit: the next climb
+        const [fx, fy] = pts[N - 1], k = Math.max(1, u * 1.3), fl = reduced.matches ? 0 : Math.sin(now / 380) * 1.6 * k;
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx, fy - 26 * k); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(fx, fy - 26 * k); ctx.quadraticCurveTo(fx + 8 * k, fy - 24 * k + fl, fx + 15 * k, fy - 21 * k + fl);
+        ctx.quadraticCurveTo(fx + 8 * k, fy - 17 * k + fl * 0.5, fx, fy - 15 * k); ctx.closePath();
+        ctx.fillStyle = col.accent; ctx.fill(); ctx.stroke(); ctx.fillStyle = col.sand;
+      }
     }
     // the trekker walks up the trail
     if (t > 2.4) {

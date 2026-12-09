@@ -64,10 +64,12 @@ export default {
     //   trail stars    → `timeline`  (oldest at the bottom, the last entry at the summit)
     // Add items to those lists and they appear here automatically (up to 20 / 19 / 18).
     aboutNodeLabel: 'About me',
+    // The flag on the summit of the trail: the climb that comes next. Remove this to leave the summit bare.
+    summit: { label: "What's next?", full: "What's next: ML & computer vision in space and deep tech. Let's talk.", href: 'about.html#contact' },
     // One line under each intro stage (dot, scatter plot, neural network, trail), plus a small hint.
     captions: [
       { line: 'Every dataset begins with a single point.', hint: 'scroll or pinch to zoom in', hintTouch: 'pinch or swipe up to zoom in' },
-      { line: 'Scattered experiments, forming a pattern.' },
+      { line: 'Unclustered experiments across different spaces.' },
       { line: 'The hidden layers connecting who I am.' },
       { line: 'Tracing the path from where I started to here.' },
     ],
@@ -208,7 +210,17 @@ export default {
     { title: 'Trekking', text: 'High-altitude treks reaching 15,000 ft. Photos and a list of expeditions.', href: 'trekking.html', icon: 'mountain', tint: 'tintSky' },
     { title: 'Writing & posts', text: 'Notes and posts on LinkedIn, X and Substack. A few of them are just below.', href: '', icon: 'book', tint: 'tintSand' },
     { title: 'Theatre', text: 'General Secretary of the Dramatics Club at VIT; performed at inter-collegiate festivals at IITs and NITs.', href: '', icon: 'curtain', tint: 'tintMeadow' },
-    { title: 'Volunteering', text: 'Helphen India: menstrual hygiene access and a cross-state flood relief effort during COVID-19.', href: '', icon: 'sprout', tint: 'tintSky' },
+    { title: 'Volunteering', text: 'Relief drives, rainy-road rescues, plantation drives and teaching at an orphanage.', href: '#volunteering', icon: 'sprout', tint: 'tintSky' },
+  ],
+
+  // "Volunteering" on the About page. art: truck | sapling | rain | relief | care | class (small animated drawings)
+  volunteering: [
+    { title: 'Ganesh Visarjan seva', text: 'Free food and water for the crews of more than 400 trucks on the immersion route, handed out on the roadside as the processions rolled past.', art: 'truck', tint: 'tintSand' },
+    { title: 'Planting and clean-ups', text: "I've been running plantation and cleanliness drives since I was nine. It started small and simply never stopped.", art: 'sapling', tint: 'tintMeadow' },
+    { title: 'Rain on the main roads', text: 'When heavy rain floods the main roads, I help stranded bikers and two-wheeler riders get going again, or get safely off the road.', art: 'rain', tint: 'tintSky' },
+    { title: 'Flood relief, Bengal', text: 'During COVID-19 a villager from a flood-hit village in Bengal reached out to us. With Tata Motors we got food and first aid kits through, and they still thank us for it.', art: 'relief', tint: 'tintSand' },
+    { title: 'Period care drive, Surat', text: 'A sanitary pad distribution drive in Surat, putting period products straight into the hands of the women and girls who needed them.', art: 'care', tint: 'tintMeadow' },
+    { title: 'Afternoons at an orphanage', text: 'I taught girls about their bodies and hygiene in plain, unembarrassed terms, and the rest of the time went to games.', art: 'class', tint: 'tintSky' },
   ],
 
   // "Writing & posts" on the About page. Profiles without a real link are not shown.
@@ -228,16 +240,23 @@ export default {
   trekking: {
     intro: 'I have completed multiple high-altitude treks, reaching up to 15,000 ft. They take sustained endurance, patience and disciplined preparation, which is most of what good engineering takes too.',
     photos: [
-      { src: 'assets/trek-01.jpg', alt: 'Arya standing in a high-altitude valley with snow peaks behind', caption: '[ADD: place, year]' },
+      { src: 'assets/trek-01.jpg', alt: 'Arya standing in a high-altitude valley with snow peaks behind', caption: '' },
       // { src: 'assets/trek-02.jpg', alt: '…', caption: '…' },
     ],
+    // Each expedition: a line or two and its photos. Put photos in assets/treks/<folder>/ and list them in `photos`.
     expeditions: [
-      { name: 'Spiti Valley', where: 'Lahaul & Spiti, Himachal Pradesh', altitude: 'up to 4,587 m (15,049 ft), Komic', when: '2026' },
-      { name: 'Miyar Valley Trek', where: 'Lahaul, Himachal Pradesh', altitude: '~4,000 m (13,100 ft)', when: '2025' },
-      { name: 'Reverse Waterfall Hike', where: 'Naneghat, near Junnar, Maharashtra', altitude: '854 m (2,800 ft)', when: '2025' },
-      { name: 'Sar Pass Trek', where: 'Parvati Valley, Kullu, Himachal Pradesh', altitude: '4,200 m (13,800 ft)', when: '2024' },
-      { name: 'Lohagad & Visapur Fort Hike', where: 'Near Lonavala, Pune district, Maharashtra', altitude: '1,084 m (3,556 ft), Visapur', when: '2014' },
-      { name: 'Aravalli Ranges Hike', where: 'Aravalli Range, Rajasthan', altitude: '[ADD: altitude]', when: '2012' },
+      { name: 'Spiti Valley', where: 'Lahaul & Spiti, Himachal Pradesh', altitude: 'up to 4,587 m (15,049 ft) at Komic', when: '2026', folder: 'spiti-valley',
+        text: 'A high cold desert of mud-walled villages and cliff-top monasteries, where even the road climbs past 4,500 m. Thin air, enormous skies, very little green.', photos: [] },
+      { name: 'Miyar Valley Trek', where: 'Lahaul, Himachal Pradesh', altitude: '~4,000 m (13,100 ft)', when: '2025', folder: 'miyar-valley',
+        text: 'A remote, S-shaped valley between the Pir Panjal and Zanskar ranges: wildflower meadows, braided glacial streams, and hardly another trekker on the trail.', photos: [] },
+      { name: 'Reverse Waterfall Hike', where: 'Naneghat, near Junnar, Maharashtra', altitude: '854 m (2,800 ft)', when: '2025', folder: 'reverse-waterfall',
+        text: 'In the monsoon the wind at Naneghat blows hard enough to throw the waterfall back up the cliff. A short climb through the Western Ghats to watch water fall upwards.', photos: [] },
+      { name: 'Sar Pass Trek', where: 'Parvati Valley, Kullu, Himachal Pradesh', altitude: '4,200 m (13,800 ft)', when: '2024', folder: 'sar-pass',
+        text: 'From Kasol up through forest, mountain villages and snowfields to a 4,200 m pass, then a long slide down the snow on the other side.', photos: [] },
+      { name: 'Lohagad & Visapur Fort Hike', where: 'Near Lonavala, Pune district, Maharashtra', altitude: '1,084 m (3,556 ft) at Visapur', when: '2014', folder: 'lohagad-visapur',
+        text: 'Twin Maratha hill forts joined by a ridge in the Sahyadris. Old stone gateways, monsoon mist, and wide views over the valleys below.', photos: [] },
+      { name: 'Aravalli Ranges Hike', where: 'Aravalli Range, Rajasthan', altitude: '', when: '2012', folder: 'aravalli',
+        text: 'The earliest hike on this list, in one of the oldest mountain ranges on Earth.', photos: [] },
     ],
   },
 

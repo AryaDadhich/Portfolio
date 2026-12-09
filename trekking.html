@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body class="inner">
   <header class="site"></header>
@@ -25,10 +25,10 @@
     <p class="lede" id="intro"></p>
     <section aria-labelledby="exp-h">
       <h2 id="exp-h">Expeditions</h2>
-      <table class="exp"><thead><tr><th scope="col">Expedition</th><th scope="col">Region</th><th scope="col">Altitude</th><th scope="col">Year</th></tr></thead><tbody id="exp"></tbody></table>
+      <div class="treks" id="exp"></div>
     </section>
-    <section aria-labelledby="ph-h">
-      <h2 id="ph-h">Photos</h2>
+    <section aria-labelledby="ph-h" id="more-photos">
+      <h2 id="ph-h">More photos</h2>
       <div class="gallery" id="gallery"></div>
     </section>
   </main>
@@ -38,8 +38,18 @@
     const companion = initPage('trekking');
     const T = C.trekking;
     document.querySelector('#intro').innerHTML = txt(T.intro);
-    document.querySelector('#exp').innerHTML = T.expeditions.map(e => `<tr><td>${txt(e.name)}</td><td>${txt(e.where)}</td><td>${txt(e.altitude)}</td><td>${txt(e.when)}</td></tr>`).join('');
-    document.querySelector('#gallery').innerHTML = T.photos.map((p, i) => `<figure data-sketch="rect" data-fill="paperDeep" data-seed="${60 + i}"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${txt(p.caption)}</figcaption></figure>`).join('');
+    const fig = (p, i, seed) => `<figure data-sketch="rect" data-fill="paperDeep" data-seed="${seed + i}"><img src="${esc(p.src)}" alt="${esc(p.alt || '')}" loading="lazy">${p.caption ? `<figcaption>${txt(p.caption)}</figcaption>` : ''}</figure>`;
+    document.querySelector('#exp').innerHTML = T.expeditions.map((e, i) => {
+      const photos = (e.photos || []).map(p => typeof p === 'string' ? { src: p, alt: e.name } : p);
+      const meta = [e.where, e.altitude, e.when].filter(Boolean).map(txt).join(' · ');
+      return `<article class="trek${photos.length ? '' : ' no-photos'}">
+        <div class="t-text"><h3>${txt(e.name)}</h3><p class="t-meta">${meta}</p><p>${txt(e.text || '')}</p></div>
+        ${photos.length ? `<div class="t-photos">${photos.map((p, k) => fig(p, k, 200 + i * 10)).join('')}</div>` : ''}
+      </article>`;
+    }).join('');
+    const more = T.photos || [];
+    document.querySelector('#more-photos').hidden = !more.length;
+    document.querySelector('#gallery').innerHTML = more.map((p, i) => fig(p, i, 60)).join('');
     decorate();
     companion.accessory('pack');
   </script>
