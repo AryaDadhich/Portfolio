@@ -41,7 +41,7 @@ export default {
 
   person: {
     name: 'Arya Dadhich',
-    headline: 'Data engineer and ML practitioner. I build end-to-end data pipelines and computer vision systems that turn raw data into decisions.',
+    headline: 'Data engineer and ML practitioner. AI is only as reliable as the data behind it. I architect end-to-end pipelines and computer vision systems built for messy, real-world environments.',
     email: 'aryadadhichwp@gmail.com',
     linkedin: 'https://www.linkedin.com/in/aryadadhich/',
     github: 'https://github.com/AryaDadhich',
@@ -215,14 +215,14 @@ export default {
 
   // The Volunteering page. art: truck | sapling | rain | relief | care | class (small animated drawings)
   volunteering: {
-    intro: "Things I keep showing up for, some of them since I was nine.",
+    intro: "Most of this was done with my childhood friend, and some of it with my team.",
     items: [
-      { title: 'Ganesh Visarjan seva', text: 'Free food and water for the crews of more than 400 trucks on the immersion route, handed out on the roadside as the processions rolled past.', art: 'truck', tint: 'tintSand' },
-      { title: 'Planting and clean-ups', text: "I've been running plantation and cleanliness drives since I was nine. It started small and simply never stopped.", art: 'sapling', tint: 'tintMeadow' },
-      { title: 'Rain on the main roads', text: 'When heavy rain floods the main roads, I help stranded bikers and two-wheeler riders get going again, or get safely off the road.', art: 'rain', tint: 'tintSky' },
-      { title: 'Flood relief, Bengal', text: 'During COVID-19 a villager from a flood-hit village in Bengal reached out to us. With Tata Motors we got food and first aid kits through, and they still thank us for it.', art: 'relief', tint: 'tintSand' },
-      { title: 'Period care drive, Surat', text: 'A sanitary pad distribution drive in Surat, putting period products straight into the hands of the women and girls who needed them.', art: 'care', tint: 'tintMeadow' },
-      { title: 'Afternoons at an orphanage', text: 'I taught girls about their bodies and hygiene in plain, unembarrassed terms, and the rest of the time went to games.', art: 'class', tint: 'tintSky' },
+      { title: 'Ganesh Visarjan', text: 'During Ganesh Visarjan we gave out free food and water to the crews of more than 400 trucks.', art: 'truck', tint: 'tintSand' },
+      { title: 'Plantation drives', text: 'We have been running plantation and cleanliness drives since I was nine.', art: 'sapling', tint: 'tintMeadow' },
+      { title: 'Heavy rains', text: 'When heavy rain floods the main roads, we help bikers and two-wheeler riders who get stuck.', art: 'rain', tint: 'tintSky' },
+      { title: 'Bengal flood relief', text: 'During COVID-19 a villager from a flooded village in Bengal reached out to us. We partnered with Tata Motors to send food and first aid kits, and they still thank us.', art: 'relief', tint: 'tintSand' },
+      { title: 'Sanitary pad drive', text: 'We ran a sanitary pad distribution drive in Surat.', art: 'care', tint: 'tintMeadow' },
+      { title: 'Orphanage visits', text: 'At an orphanage we taught the girls about their bodies and hygiene, and played games with them.', art: 'class', tint: 'tintSky' },
     ],
   },
 
