@@ -4,7 +4,8 @@ import { content as C, initPage, txt, esc, link, tags, decorate, icon, isPlaceho
 const companion = initPage('about');
 const P = C.person, $ = s => document.querySelector(s);
 
-$('#bio').innerHTML = P.bio.map(p => `<p>${txt(p)}</p>`).join('') + (P.status ? `<p>${txt(P.status)}</p>` : '');
+$('#bio').innerHTML = P.bio.map(p => `<p>${txt(p)}</p>`).join('');
+if (P.status) { $('#status').innerHTML = txt(P.status); $('#status').hidden = false; }
 $('#contact-list').innerHTML = [
   ['Email', link(P.email, 'mailto:' + P.email)],
   ['LinkedIn', link(P.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), P.linkedin)],

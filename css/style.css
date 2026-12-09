@@ -455,3 +455,6 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 @keyframes lb-in { from { opacity: 0; } }
 @media (max-width: 600px) { .lightbox { padding: 60px 8px; } .lb-prev, .lb-next { top: auto; bottom: 12px; transform: none; } .lb-prev { left: calc(50% - 56px); } .lb-next { right: calc(50% - 56px); } }
 @media (prefers-reduced-motion: reduce) { .lightbox { animation: none; } }
+
+/* the 'what I'm looking for' line under the About heading */
+.status-line { color: var(--ink-soft); opacity: .8; font-size: 1rem; max-width: 62ch; margin: .5em 0 1.6em; }

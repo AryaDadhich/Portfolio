@@ -53,7 +53,7 @@ export default {
       'At ZS Associates I designed and maintained pipelines across the full data lifecycle, from landing through standardised and normalised layers to MDM, on AWS (S3, Glue, Athena, EMR) with Apache Airflow. Before that, at Marico, I shipped an object detection system that identifies over 50 SKUs on retail shelves and built regression models for trade-offer optimisation.',
       'I hold an Integrated MTech in Computer Science Engineering (Business Analytics) from Vellore Institute of Technology. Outside work I have led a 20+ member dramatics club, reached the top 100 of the Rakuten RAKATHON, and trek at high altitude.',
     ],
-    status: 'Now looking for machine learning and computer vision roles, ideally at space-tech and deep-tech startups, or anywhere the work makes a real difference.',
+    status: 'Looking for ML and computer vision roles at space-tech and deep-tech startups, or anywhere the work makes a real difference.',
   },
 
   // ── Home ───────────────────────────────────────────────────────────────────
@@ -64,8 +64,6 @@ export default {
     //   trail stars    → `timeline`  (oldest at the bottom, the last entry at the summit)
     // Add items to those lists and they appear here automatically (up to 20 / 19 / 18).
     aboutNodeLabel: 'About me',
-    // The flag on the summit of the trail: the climb that comes next. Remove this to leave the summit bare.
-    summit: { label: "What's next?", full: "What's next: ML & computer vision in space and deep tech. Let's talk.", href: 'about.html#contact' },
     // One line under each intro stage (dot, scatter plot, neural network, trail), plus a small hint.
     captions: [
       { line: 'Every dataset begins with a single point.', hint: 'scroll or pinch to zoom in', hintTouch: 'pinch or swipe up to zoom in' },
