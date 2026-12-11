@@ -189,6 +189,12 @@ export default {
       ],
       tags: ['MATLAB', 'Image Processing Toolbox', 'Segmentation', 'Classification'],
       links: [], // no public repo found for this one
+      demo: {
+        module: 'pipeline',
+        title: 'Step through the pipeline',
+        note: 'Synthetic image generated in your browser, no patient data. The original was in MATLAB; each step is redone in a few lines of JavaScript.',
+        config: {},
+      },
     },
   ],
 
