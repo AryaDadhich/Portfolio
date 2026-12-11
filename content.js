@@ -10,7 +10,7 @@ export default {
     siteTitle: 'Arya Dadhich — Data & ML Engineer',
     description:
       'Portfolio of Arya Dadhich, a data engineer and ML practitioner: data pipelines on AWS, computer vision, and analytical models, with interactive project demos.',
-    siteUrl: 'https://portfoliowebsite-ten-puce.vercel.app/', // used for the og:url tag only
+    siteUrl: 'https://aryadadhich.vercel.app/', // used for the og:url tag only
   },
 
   // Extracted from the portrait photo with tools/extract-palette.mjs (colorthief).
